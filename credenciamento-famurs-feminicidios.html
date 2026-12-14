@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credenciamento · Basta de Feminicídios no RS · OAB/RS e FAMURS</title>
 <style>
@@ -135,8 +136,8 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
   <select id="a-tipo"></select>
   <label for="a-n">Nome</label>
   <input id="a-n" autocomplete="off" placeholder="Nome completo">
-  <label for="a-c">Cargo / instituição</label>
-  <input id="a-c" autocomplete="off" placeholder="ex.: Prefeita de Canoas">
+  <label for="a-c">Cargo</label>
+  <input id="a-c" autocomplete="off" placeholder="ex.: Advogada, Prefeita de Canoas…">
   <div id="a-rep-box"><label for="a-rep">Representando</label>
   <input id="a-rep" autocomplete="off" placeholder="ex.: Prefeito de Santa Maria"></div>
   <label for="a-sub">Município / subseção (opcional)</label>
@@ -233,12 +234,13 @@ var CATS = [
   {id:"pres",     l:"Presidentes de Subseção",       c:"#b5651d"},
   {id:"rep",      l:"Representantes",                c:"#64748b"},
   {id:"insc",     l:"Inscritos(as)",                 c:"#7c5c99"},
+  {id:"part",     l:"Participantes",                 c:"#6b7280"},
   {id:"conv",     l:"Convidados(as)",                c:"#0f766e"},
   {id:"imprensa", l:"Imprensa",                      c:"#475569"},
   {id:"acomp",    l:"Acompanhantes",                 c:"#94a3b8"}
 ];
 var CAT = {}; CATS.forEach(function(c,i){c.i=i;CAT[c.id]=c;});
-var ADD_TYPES = ["pref","rep","aut","famurs","insc","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
+var ADD_TYPES = ["part","pref","rep","aut","famurs","insc","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
 
 /* ───────── LISTA BASE (planilha MAILING OAB/RS e FAMURS) ───────── */
 var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub":"","id":"leonardo-lamachia"},
@@ -829,7 +831,7 @@ function openM(id){document.getElementById(id).classList.add("show");}
 window.openAdd=function(){
   var sel=document.getElementById("a-tipo");
   sel.innerHTML=ADD_TYPES.map(function(t){return'<option value="'+t+'">'+esc(CAT[t].l)+'</option>';}).join("");
-  sel.value="pref";
+  sel.value="part";
   document.getElementById("a-n").value=ui.q&&!/\d/.test(ui.q)?ui.q:"";
   ["a-c","a-rep","a-sub"].forEach(function(i){document.getElementById(i).value="";});
   tipoChange();openM("m-add");setTimeout(function(){document.getElementById("a-n").focus();},50);
