@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credenciamento · Basta de Feminicídios no RS · OAB/RS e FAMURS</title>
+<style>
+:root{
+  --ink:#1d1a24;--ink2:#5b5666;--ink3:#8a8494;--line:#e4e0ea;--bg:#f6f4f9;--card:#fff;
+  --pri:#5b2a86;--pri2:#ede4f6;--ok:#1f7a4d;--ok2:#e3f4ea;--warn:#9a5b00;--warn2:#fff2d9;--err:#b3261e;--err2:#fde7e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+header{background:var(--pri);color:#fff;padding:12px 16px 0;position:sticky;top:0;z-index:20}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.htitle{flex:1;min-width:220px}
+.htitle b{display:block;font-size:17px;letter-spacing:.2px}
+.htitle span{font-size:12.5px;opacity:.85}
+.count{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;text-align:center;min-width:86px}
+.count b{display:block;font-size:20px;line-height:1.1}
+.count span{font-size:11px;opacity:.85}
+#st{display:flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;border:0}
+#st i{width:9px;height:9px;border-radius:50%;background:var(--ink3);display:inline-block}
+#st.ok i{background:#2fbf71}#st.sync i{background:#f0a500}#st.er i{background:#e5484d}
+.iconbtn{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:7px 10px}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tab{background:transparent;color:#fff;opacity:.75;border:0;padding:9px 16px;border-radius:10px 10px 0 0;font-weight:600}
+.tab.on{background:var(--bg);color:var(--pri);opacity:1}
+#banner{display:none;padding:12px 16px;font-size:14px;border-bottom:1px solid}
+#banner.show{display:block}
+#banner.er{background:var(--err2);color:var(--err);border-color:#f3b8b3}
+#banner.warn{background:var(--warn2);color:var(--warn);border-color:#f1d49a}
+#banner code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:12.5px}
+main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#q{flex:1;min-width:220px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+#q:focus{outline:none;border-color:var(--pri)}
+.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:600}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:9px 12px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--pri2);color:var(--pri)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.chip.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}
+.chip em{font-style:normal;opacity:.7;margin-left:4px}
+.grp{margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.grp i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.row.in{border-color:#bfe3cd;background:#f7fcf9}
+.row .who{flex:1;min-width:0}
+.row .nm{font-weight:650;font-size:15.5px}
+.row .cg{font-size:13px;color:var(--ink2)}
+.row .al{font-size:12px;color:var(--ink3)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.pend{color:var(--warn);font-size:11.5px;font-weight:700}
+.act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.go{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-width:118px}
+.done{background:var(--ok2);color:var(--ok);border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13.5px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:6px 9px;font-size:12.5px}
+.empty{text-align:center;color:var(--ink3);padding:40px 10px}
+.more{text-align:center;margin:12px 0}
+/* cerimonial */
+.cer{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.cer .num{font-weight:800;color:var(--ink3);min-width:30px;font-size:15px}
+.cer .nm{font-weight:700;font-size:16px}
+.cer .cg{font-size:13.5px;color:var(--ink2)}
+.cer .hr{margin-left:auto;font-size:12.5px;color:var(--ink3);white-space:nowrap}
+/* modal */
+.mb{position:fixed;inset:0;background:rgba(20,10,30,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:5vh 12px;overflow:auto}
+.mb.show{display:flex}
+.md{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.md h3{margin:0 0 12px;font-size:17px}
+.md label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+.md input,.md select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff}
+.md .ma{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.md .hint{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.md .sep{border-top:1px solid var(--line);margin:16px 0 4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){
+  .row{flex-wrap:wrap}.act{width:100%;justify-content:flex-start}
+  .count{min-width:70px;padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="htitle"><b>Da Mobilização à Ação: Basta de Feminicídios no RS</b><span>OAB/RS · FAMURS — Credenciamento</span></div>
+    <div class="count"><b id="c-in">0</b><span>presentes</span></div>
+    <div class="count"><b id="c-tot">0</b><span>na lista</span></div>
+    <button id="st" type="button" onclick="openSettings()" title="Situação da gravação"><i></i><span id="st-t">Conectando…</span></button>
+    <button class="iconbtn" type="button" onclick="openSettings()" title="Configurações">⚙</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-tab="op" type="button" onclick="switchTab('op')">Credenciamento</button>
+    <button class="tab" data-tab="cer" type="button" onclick="switchTab('cer')">Cerimonial</button>
+  </div>
+</header>
+<div id="banner"></div>
+
+<main>
+  <section id="tab-op">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Buscar nome, cargo, subseção ou município…" autocomplete="off">
+      <div class="seg" id="f-st">
+        <button type="button" data-v="all" class="on">Todos</button>
+        <button type="button" data-v="out">Ausentes</button>
+        <button type="button" data-v="in">Presentes</button>
+      </div>
+      <button class="btn pri" type="button" onclick="openAdd()">+ Não previsto</button>
+    </div>
+    <div class="chips" id="f-cat"></div>
+    <div id="list-area"></div>
+  </section>
+
+  <section id="tab-cer" style="display:none">
+    <div class="toolbar">
+      <div style="flex:1;color:var(--ink2);font-size:14px">Só quem já chegou, em ordem de precedência. Toque nas bolinhas para filtrar por grupo.</div>
+      <button class="btn sm" type="button" onclick="exportCSV(true)">CSV presentes</button>
+    </div>
+    <div class="chips" id="cer-pills"></div>
+    <div id="cer-area"></div>
+  </section>
+</main>
+
+<!-- Modal: não previsto -->
+<div class="mb" id="m-add"><div class="md">
+  <h3>Credenciar pessoa não prevista</h3>
+  <label for="a-tipo">Tipo</label>
+  <select id="a-tipo"></select>
+  <label for="a-n">Nome</label>
+  <input id="a-n" autocomplete="off" placeholder="Nome completo">
+  <label for="a-c">Cargo / instituição</label>
+  <input id="a-c" autocomplete="off" placeholder="ex.: Prefeita de Canoas">
+  <div id="a-rep-box"><label for="a-rep">Representando</label>
+  <input id="a-rep" autocomplete="off" placeholder="ex.: Prefeito de Santa Maria"></div>
+  <label for="a-sub">Município / subseção (opcional)</label>
+  <input id="a-sub" autocomplete="off">
+  <div class="ma">
+    <button class="btn" type="button" onclick="closeM('m-add')">Cancelar</button>
+    <button class="btn pri" type="button" onclick="confirmAdd()">Adicionar e credenciar</button>
+  </div>
+</div></div>
+
+<!-- Modal: editar -->
+<div class="mb" id="m-edit"><div class="md">
+  <h3>Corrigir dados</h3>
+  <input type="hidden" id="e-id">
+  <label for="e-n">Nome</label><input id="e-n" autocomplete="off">
+  <label for="e-c">Cargo</label><input id="e-c" autocomplete="off">
+  <div class="ma">
+    <button class="btn" type="button" onclick="closeM('m-edit')">Cancelar</button>
+    <button class="btn pri" type="button" onclick="confirmEdit()">Salvar</button>
+  </div>
+</div></div>
+
+<!-- Modal: desfazer -->
+<div class="mb" id="m-undo"><div class="md">
+  <h3>Desfazer credenciamento?</h3>
+  <div id="u-txt" style="color:var(--ink2)"></div>
+  <input type="hidden" id="u-id">
+  <div class="ma">
+    <button class="btn" type="button" onclick="closeM('m-undo')">Não</button>
+    <button class="btn pri" type="button" style="background:var(--err);border-color:var(--err)" onclick="confirmUndo()">Sim, desfazer</button>
+  </div>
+</div></div>
+
+<!-- Modal: configurações -->
+<div class="mb" id="m-set"><div class="md">
+  <h3>Gravação e configurações</h3>
+  <div id="s-diag" style="font-size:13.5px;line-height:1.55"></div>
+  <div class="ma" style="justify-content:flex-start;margin-top:10px">
+    <button class="btn sm" type="button" onclick="testWrite(true)">Testar gravação agora</button>
+    <button class="btn sm" type="button" onclick="resendQueue(true)">Reenviar pendentes</button>
+  </div>
+  <div class="sep"></div>
+  <label for="s-op">Nome deste operador / aparelho</label>
+  <input id="s-op" autocomplete="off" placeholder="ex.: Mesa 1 – Uri">
+  <div class="sep"></div>
+  <label>Exportar</label>
+  <div class="ma" style="justify-content:flex-start;margin-top:4px;flex-wrap:wrap">
+    <button class="btn sm" type="button" onclick="exportCSV(true)">CSV presentes</button>
+    <button class="btn sm" type="button" onclick="exportCSV(false)">CSV lista completa</button>
+    <button class="btn sm" type="button" onclick="exportJSON()">Backup (JSON)</button>
+  </div>
+  <div class="sep"></div>
+  <label for="s-url">Endereço do banco (Realtime Database)</label>
+  <input id="s-url" autocomplete="off" spellcheck="false">
+  <div class="hint">Só mude se o Firebase Console mostrar outro endereço. Caminho dos dados: <code id="s-path"></code></div>
+  <div class="ma">
+    <button class="btn" type="button" onclick="closeM('m-set')">Fechar</button>
+    <button class="btn pri" type="button" onclick="saveSettings()">Salvar</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ───────── CONFIGURAÇÃO ───────── */
+var DEFAULT_DB_URL = "https://credenciamento-colpresidentes-default-rtdb.firebaseio.com";
+var FB_CFG = {
+  apiKey:"AIzaSyCrqbSl2NTz33MsAU2ZzclwGs41x2GkoMA",
+  authDomain:"credenciamento-colpresidentes.firebaseapp.com",
+  projectId:"credenciamento-colpresidentes"
+};
+var PATH = "credenciamento/famurs-feminicidios-2026";
+var LS = "famurs26_";   // prefixo localStorage
+
+/* ───────── CATEGORIAS (ordem = precedência do cerimonial) ───────── */
+var CATS = [
+  {id:"dir",      l:"Diretoria OAB/RS",              c:"#5b2a86"},
+  {id:"famurs",   l:"FAMURS",                        c:"#0b6e4f"},
+  {id:"aut",      l:"Autoridades",                   c:"#9c2a4b"},
+  {id:"pref",     l:"Prefeitos(as) e gestores municipais", c:"#1f7a8c"},
+  {id:"caars",    l:"CAARS",                         c:"#2b59c3"},
+  {id:"esa",      l:"ESA",                           c:"#3d6fd8"},
+  {id:"entidades",l:"COOAB CRED e IARGS",            c:"#4a5899"},
+  {id:"cfed",     l:"Conselheiros(as) Federais",     c:"#7a3fb0"},
+  {id:"expres",   l:"Ex-Presidentes da OAB/RS",      c:"#8c6d1f"},
+  {id:"correg",   l:"Corregedoria e TED",            c:"#6b4f3a"},
+  {id:"comis",    l:"Presidentes de Comissão",       c:"#a0522d"},
+  {id:"cest",     l:"Conselheiros(as) Seccionais",   c:"#2f6f6f"},
+  {id:"pres",     l:"Presidentes de Subseção",       c:"#b5651d"},
+  {id:"rep",      l:"Representantes",                c:"#64748b"},
+  {id:"conv",     l:"Convidados(as)",                c:"#0f766e"},
+  {id:"imprensa", l:"Imprensa",                      c:"#475569"},
+  {id:"acomp",    l:"Acompanhantes",                 c:"#94a3b8"}
+];
+var CAT = {}; CATS.forEach(function(c,i){c.i=i;CAT[c.id]=c;});
+var ADD_TYPES = ["pref","rep","aut","famurs","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
+
+/* ───────── LISTA BASE (planilha MAILING OAB/RS e FAMURS) ───────── */
+var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub":"","id":"leonardo-lamachia"},
+{"n":"Claridê Chitolina Taffarel","c":"Vice-Presidente da OAB/RS","cat":"dir","sub":"","id":"claride-chitolina-taffarel"},
+{"n":"Ana Lúcia Kaercher Piccoli","c":"Secretária-Geral da OAB/RS","cat":"dir","sub":"","id":"ana-lucia-kaercher-piccoli"},
+{"n":"Regina Pereira Soares","c":"Secretária-Geral Adjunta da OAB/RS","cat":"dir","sub":"","id":"regina-pereira-soares"},
+{"n":"Jorge Luiz Dias Fara","c":"Diretor Tesoureiro da OAB/RS","cat":"dir","sub":"","id":"jorge-luiz-dias-fara"},
+{"n":"Gerson Fischmann","c":"Diretor-Geral da Escola Superior de Advocacia","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"gerson-fischmann"},
+{"n":"Bruna Razera","c":"Vice-Diretora da Escola Superior de Advocacia","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"bruna-razera"},
+{"n":"Graziela Cardoso Vanin","c":"Diretora de Cursos de Curta Duração","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"graziela-cardoso-vanin"},
+{"n":"Michelle da Silva Guardati Vieira","c":"Diretora de Cursos de Curta Duração","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"michelle-da-silva-guardati-vieira"},
+{"n":"Jair Pereira Coitinho","c":"Diretor de Cursos Permanentes","cat":"esa","sub":"","id":"jair-pereira-coitinho"},
+{"n":"Fernanda Corrêa Osório","c":"Diretora de Cursos Permanentes da ESA","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"fernanda-correa-osorio"},
+{"n":"Gabriel Fraga Hamester","c":"Diretor de Interiorização e Grupos de Estudos","cat":"esa","sub":"","id":"gabriel-fraga-hamester"},
+{"n":"Renê Engroff","c":"Diretor de Interiorização e Grupos de Estudos","cat":"esa","sub":"","id":"rene-engroff"},
+{"n":"Cezar Augusto Giacobbo de Lima","c":"Diretor de Cursos EAD","cat":"esa","sub":"","id":"cezar-augusto-giacobbo-de-lima"},
+{"n":"Eliza Cerutti","c":"Diretora de Cursos EAD","cat":"esa","sub":"","id":"eliza-cerutti"},
+{"n":"Letícia Marques Padilha","c":"Diretora de Publicações Digitais e Departamento Cultural","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"leticia-marques-padilha"},
+{"n":"Marcos Eduardo Faes Eberhardt","c":"Diretora de Publicações Digitais e Departamento Cultural","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"marcos-eduardo-faes-eberhardt"},
+{"n":"Alexandre Torres Petry","c":"Diretor de Inovação e Tecnologia","cat":"esa","sub":"","id":"alexandre-torres-petry"},
+{"n":"Dineia Anziliero Dal Pizzol","c":"Diretor de Inovação e Tecnologia","cat":"esa","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"dineia-anziliero-dal-pizzol"},
+{"n":"Cléa Anna Maria Carpi da Rocha","c":"Ex-Presidente da OAB/RS e Medalha Rui Barbosa","cat":"expres","sub":"","id":"clea-anna-maria-carpi-da-rocha"},
+{"n":"Fernando Krieg da Fonseca","c":"Ex-Presidente da OAB/RS","cat":"expres","sub":"","id":"fernando-krieg-da-fonseca"},
+{"n":"Claudio Pacheco Prates Lamachia","c":"Membro Honorário Vitalício e Ex-Presidente da OAB Nacional e da OAB/RS","cat":"expres","sub":"","id":"claudio-pacheco-prates-lamachia"},
+{"n":"Luiz Carlos Levenzon","c":"Ex-Presidente da OAB/RS","cat":"expres","sub":"","id":"luiz-carlos-levenzon"},
+{"n":"Marcelo Machado Bertoluci","c":"Ex-Presidente da OAB/RS","cat":"expres","sub":"","id":"marcelo-machado-bertoluci"},
+{"n":"Renato da Costa Figueira","c":"Conselheiro Federal","cat":"cfed","sub":"","also":["Ex-Presidente da OAB/RS e Conselheiro Federal"],"id":"renato-da-costa-figueira"},
+{"n":"Neusa Maria Rolim Bastos","c":"Presidente da CAARS","cat":"caars","sub":"","id":"neusa-maria-rolim-bastos"},
+{"n":"Paula Grill","c":"Vice-Presidente da CAARS","cat":"caars","sub":"","id":"paula-grill"},
+{"n":"Alessandra Glufke","c":"Secretária-Geral da CAARS","cat":"caars","sub":"","id":"alessandra-glufke"},
+{"n":"Juliano Sampaio Gonçalves","c":"Secretário-Geral Adjunto da CAARS","cat":"caars","sub":"","id":"juliano-sampaio-goncalves"},
+{"n":"Matheus Portella Ayres Torres","c":"Tesoureiro da CAARS","cat":"caars","sub":"","id":"matheus-portella-ayres-torres"},
+{"n":"Jorge Maciel","c":"Presidente da Cooperativa de Crédito da Advocacia do RS","cat":"entidades","sub":"","id":"jorge-maciel"},
+{"n":"Sulamita Santos Cabral","c":"Presidente do Instituto dos Advogados do RS - IARGS","cat":"entidades","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"sulamita-santos-cabral"},
+{"n":"Greice Fonseca Stocker","c":"Conselheira Federal","cat":"cfed","sub":"","id":"greice-fonseca-stocker"},
+{"n":"Mariana Melara Reis","c":"Conselheira Federal","cat":"cfed","sub":"","id":"mariana-melara-reis"},
+{"n":"Pedro Zanette Alfonsin","c":"Conselheiro Federal","cat":"cfed","sub":"","id":"pedro-zanette-alfonsin"},
+{"n":"Rafael Braude Canterji","c":"Conselheiro Federal","cat":"cfed","sub":"","id":"rafael-braude-canterji"},
+{"n":"Rosângela Maria Herzer dos Santos","c":"Conselheira Federal","cat":"cfed","sub":"","id":"rosangela-maria-herzer-dos-santos"},
+{"n":"Adaltro Cezar Santos de Lima","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"adaltro-cezar-santos-de-lima"},
+{"n":"Airton Ruschel","c":"Presidente do TED da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"airton-ruschel"},
+{"n":"Alessandra Moreira Boulanger","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"alessandra-moreira-boulanger"},
+{"n":"Alexandre Chaves Barcellos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"alexandre-chaves-barcellos"},
+{"n":"Alexandre Gehlen","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"alexandre-gehlen"},
+{"n":"Ana Catarina Dantas Fontes da Cunha Lexau","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ana-catarina-dantas-fontes-da-cunha-lexa"},
+{"n":"Ana Maria Brongar De Castro","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ana-maria-brongar-de-castro"},
+{"n":"Ana Maria Mattielo","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ana-maria-mattielo"},
+{"n":"Andrea da Costa Campos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"andrea-da-costa-campos"},
+{"n":"Andrea Fontura André","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"andrea-fontura-andre"},
+{"n":"Andrea Markus","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"andrea-markus"},
+{"n":"Anita Maria Klein da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"anita-maria-klein-da-silva"},
+{"n":"Antonio Carmelo Zanette","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"antonio-carmelo-zanette"},
+{"n":"Antonio Cesar Peres da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"antonio-cesar-peres-da-silva"},
+{"n":"Arícia Carolina Rosa dos Santos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"aricia-carolina-rosa-dos-santos"},
+{"n":"Aristides de Pietro Neto","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"aristides-de-pietro-neto"},
+{"n":"Arodi de Lima Gomes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"arodi-de-lima-gomes"},
+{"n":"Artur da Fonseca Alvim","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"artur-da-fonseca-alvim"},
+{"n":"Augusto Solano Lopes Costa","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"augusto-solano-lopes-costa"},
+{"n":"Aurea Comelli Born","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"aurea-comelli-born"},
+{"n":"Bianca Medran Moreira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"bianca-medran-moreira"},
+{"n":"Bruno Nubens Barbosa Miragem","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"bruno-nubens-barbosa-miragem"},
+{"n":"Carlos Eduardo Braun","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"carlos-eduardo-braun"},
+{"n":"Carlos Luiz Sioda Kremer","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"carlos-luiz-sioda-kremer"},
+{"n":"Cintia Nascente Madruga","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"cintia-nascente-madruga"},
+{"n":"César Souza","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"cesar-souza"},
+{"n":"Ciro Alberto Bay","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ciro-alberto-bay"},
+{"n":"Claudia Sobreiro de Oliveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"claudia-sobreiro-de-oliveira"},
+{"n":"Claudio Garighan da Silva Junior","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"claudio-garighan-da-silva-junior"},
+{"n":"Cristian do Carmo Rios","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"cristian-do-carmo-rios"},
+{"n":"Daniel Júnior de Melo Barreto","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"daniel-junior-de-melo-barreto"},
+{"n":"Dante Dal Castelli Neto","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"dante-dal-castelli-neto"},
+{"n":"Delma Silveira Ibias","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"delma-silveira-ibias"},
+{"n":"Denise Teresinha Pedroso Zilch","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"denise-teresinha-pedroso-zilch"},
+{"n":"Ditmar Adalberto Strahl","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ditmar-adalberto-strahl"},
+{"n":"Domingos Henrique Baldini Martin","c":"Presidente da CDAP da OAB/RS","cat":"comis","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"domingos-henrique-baldini-martin"},
+{"n":"Edmilso Michelon","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"edmilso-michelon"},
+{"n":"Eduardo Ferreira Bandeira de Mello","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eduardo-ferreira-bandeira-de-mello"},
+{"n":"Eduardo Kucker Zaffari","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eduardo-kucker-zaffari"},
+{"n":"Eduardo Lemos Barbosa","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eduardo-lemos-barbosa"},
+{"n":"Elenice Girondi Koff","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"elenice-girondi-koff"},
+{"n":"Eliane Chalmes Magalhães","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eliane-chalmes-magalhaes"},
+{"n":"Elizara Nunes Grzesczak","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"elizara-nunes-grzesczak"},
+{"n":"Enri Endress Martins","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"enri-endress-martins"},
+{"n":"Fabiana Bica Machado","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"fabiana-bica-machado"},
+{"n":"Fabiana Lang Santos Cardoso","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"fabiana-lang-santos-cardoso"},
+{"n":"Fabiane da Rosa Cavalcanti","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"fabiane-da-rosa-cavalcanti"},
+{"n":"Fábio Scherer de Moura","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"fabio-scherer-de-moura"},
+{"n":"Felipe Moreira da Silva Teixeira da Paixão","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"felipe-moreira-da-silva-teixeira-da-paix"},
+{"n":"Filipe Pereira Mallmann","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"filipe-pereira-mallmann"},
+{"n":"Filipe Ribeiro Santos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"filipe-ribeiro-santos"},
+{"n":"Flavio Benvegnú Júnior","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"flavio-benvegnu-junior"},
+{"n":"Gabriel Lopes Moreira","c":"Vice-Presidente do TED da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS","Presidente da CSA da OAB/RS"],"id":"gabriel-lopes-moreira"},
+{"n":"Giovani Quadros Andrighi","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"giovani-quadros-andrighi"},
+{"n":"Glênio Cardoso Lopes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"glenio-cardoso-lopes"},
+{"n":"Ivan Pareta de Oliveira Júnior","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ivan-pareta-de-oliveira-junior"},
+{"n":"Janaína Magali Cordeiro da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"janaina-magali-cordeiro-da-silva"},
+{"n":"Jarbas Iran Ernandes de Brito","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jarbas-iran-ernandes-de-brito"},
+{"n":"Jefferson Luís Vicari","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jefferson-luis-vicari"},
+{"n":"Jeferson Rodrigues","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jeferson-rodrigues"},
+{"n":"Jéssica Roland da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jessica-roland-da-silva"},
+{"n":"João Antônio Soares Apoitia","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"joao-antonio-soares-apoitia"},
+{"n":"João Herminio Marques De Carvalho E Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"joao-herminio-marques-de-carvalho-e-silv"},
+{"n":"João Ulisses Bica Machado Filho","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"joao-ulisses-bica-machado-filho"},
+{"n":"Jônatas Michels Ilha","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jonatas-michels-ilha"},
+{"n":"Josana Rosolen Rivoli","c":"Corregedora Adjunta da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"josana-rosolen-rivoli"},
+{"n":"José Fernando Lutz Coelho","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jose-fernando-lutz-coelho"},
+{"n":"José Ricardo Margutti","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"jose-ricardo-margutti"},
+{"n":"Julia Pinto Loureiro","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"julia-pinto-loureiro"},
+{"n":"Juliana Inácio Gonçalves","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"juliana-inacio-goncalves"},
+{"n":"Juliana Maria Ferreira de Noronha","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"juliana-maria-ferreira-de-noronha"},
+{"n":"Juliano da Silva Dias","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"juliano-da-silva-dias"},
+{"n":"Kalin Cogo Rodrigues","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"kalin-cogo-rodrigues"},
+{"n":"Karina Contiero Silveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"karina-contiero-silveira"},
+{"n":"Karina dos Santos Silveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"karina-dos-santos-silveira"},
+{"n":"Karina Rodrigues Pacheco","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"karina-rodrigues-pacheco"},
+{"n":"Keilly Gomes Amorim","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"keilly-gomes-amorim"},
+{"n":"Laura Xavier da Costa Brewster","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"laura-xavier-da-costa-brewster"},
+{"n":"Léa Denise Presser Potrick","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"lea-denise-presser-potrick"},
+{"n":"Leandro da Cruz Soares","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"leandro-da-cruz-soares"},
+{"n":"Leandro Pogorzelski","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"leandro-pogorzelski"},
+{"n":"Lêda Regina do Nascimento Moraes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"leda-regina-do-nascimento-moraes"},
+{"n":"Leonardo Ferreira Mello Vaz","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"leonardo-ferreira-mello-vaz"},
+{"n":"Leticia da Rosa dos Santos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"leticia-da-rosa-dos-santos"},
+{"n":"Liane Bestetti","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"liane-bestetti"},
+{"n":"Luciana Rodrigues da Silva Martinez Buttelli","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luciana-rodrigues-da-silva-martinez-butt"},
+{"n":"Luciano Benetti Corrêa da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luciano-benetti-correa-da-silva"},
+{"n":"Luciano Hillebrand Feldmann","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luciano-hillebrand-feldmann"},
+{"n":"Luis Eduardo de La Rosa D’Avila","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luis-eduardo-de-la-rosa-d-avila"},
+{"n":"Luiza Pereira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiza-pereira"},
+{"n":"Luiz Augusto Gonçalves de Gonçalves","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiz-augusto-goncalves-de-goncalves"},
+{"n":"Luiz Felipe Mallmann de Magalhaes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiz-felipe-mallmann-de-magalhaes"},
+{"n":"Luiz Fernando dos Santos Moreira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiz-fernando-dos-santos-moreira"},
+{"n":"Luiz Gustavo Heiss Schiessl","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiz-gustavo-heiss-schiessl"},
+{"n":"Luiz Henrique Neves Pires","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"luiz-henrique-neves-pires"},
+{"n":"Magda de Araujo Prates","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"magda-de-araujo-prates"},
+{"n":"Marçal dos Santos Diogo","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marcal-dos-santos-diogo"},
+{"n":"Marcelo de Bittencourt Martins","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marcelo-de-bittencourt-martins"},
+{"n":"Marcelo Godinho Marinho","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marcelo-godinho-marinho"},
+{"n":"Marcia Schwantes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marcia-schwantes"},
+{"n":"Marco Antônio Birnfeld","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marco-antonio-birnfeld"},
+{"n":"Marcos Pippi Fraga","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marcos-pippi-fraga"},
+{"n":"Maria Aparecida Bergamo Finger","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"maria-aparecida-bergamo-finger"},
+{"n":"Maria Cristina Carrion Vidal de Oliveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"maria-cristina-carrion-vidal-de-oliveira"},
+{"n":"Maria de Fátima Zachia Paludo","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"maria-de-fatima-zachia-paludo"},
+{"n":"Maria Ercília Hostyn Gralha","c":"Corregedora Adjunta da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"maria-ercilia-hostyn-gralha"},
+{"n":"Maria Helena Camargo Dornelles","c":"Corregedora-Geral da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"maria-helena-camargo-dornelles"},
+{"n":"Maria Regina Wingert Abel","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"maria-regina-wingert-abel"},
+{"n":"Mariana Polydoro de Albuquerque Diefenthäler","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"mariana-polydoro-de-albuquerque-diefenth"},
+{"n":"Maricel Pereira de Lima","c":"Corregedora Adjunta da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"maricel-pereira-de-lima"},
+{"n":"Marilia Longo do Nascimento","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marilia-longo-do-nascimento"},
+{"n":"Marione Afonso","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"marione-afonso"},
+{"n":"Mateus da Silva Rosa Pereira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"mateus-da-silva-rosa-pereira"},
+{"n":"Mateus Marques Conceição","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"mateus-marques-conceicao"},
+{"n":"Matheus Vasconcelos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"matheus-vasconcelos"},
+{"n":"Maximilia Silva de Paula","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"maximilia-silva-de-paula"},
+{"n":"Muriel Fernanda Ferreira Benites","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"muriel-fernanda-ferreira-benites"},
+{"n":"Nara Terezinha Piccinini da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"nara-terezinha-piccinini-da-silva"},
+{"n":"Péricles Lamartine Palma da Costa","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"pericles-lamartine-palma-da-costa"},
+{"n":"Priscila dos Santos Vargas","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"priscila-dos-santos-vargas"},
+{"n":"Priscila Homero Goncalves","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"priscila-homero-goncalves"},
+{"n":"Rafael de Freitas Valle Dresch","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rafael-de-freitas-valle-dresch"},
+{"n":"Rafael Korff Wagner","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rafael-korff-wagner"},
+{"n":"Raimar Rodrigues Machado","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"raimar-rodrigues-machado"},
+{"n":"Regina Adylles Endler Guimaraes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"regina-adylles-endler-guimaraes"},
+{"n":"Renan Adaime Duarte","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"renan-adaime-duarte"},
+{"n":"Renata Gabert Souza","c":"Presidente do COMDIM","cat":"aut","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"renata-gabert-souza"},
+{"n":"Renata Mendes Santa Maria Machado","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"renata-mendes-santa-maria-machado"},
+{"n":"Renata Santos da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"renata-santos-da-silva"},
+{"n":"Ricardo Borges Ranzolin","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ricardo-borges-ranzolin"},
+{"n":"Ricardo Vogt de Oliveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"ricardo-vogt-de-oliveira"},
+{"n":"Roberta Schaun da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"roberta-schaun-da-silva"},
+{"n":"Rodrigo Tonniges Puggina","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rodrigo-tonniges-puggina"},
+{"n":"Rogerio Vargas dos Santos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rogerio-vargas-dos-santos"},
+{"n":"Roque Soares Reckziegel","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"roque-soares-reckziegel"},
+{"n":"Rosana Brogni Steinmetz Wainer","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rosana-brogni-steinmetz-wainer"},
+{"n":"Rosana Matos Ferrer","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rosana-matos-ferrer"},
+{"n":"Rosângela de Souza Mileski","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rosangela-de-souza-mileski"},
+{"n":"Roselaine dos Santos Esmério Chiavenato","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"roselaine-dos-santos-esmerio-chiavenato"},
+{"n":"Rosemari Hofmeister","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"rosemari-hofmeister"},
+{"n":"Sandra Marisa Lameira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"sandra-marisa-lameira"},
+{"n":"Sandro Ricardo Santos de Borba","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"sandro-ricardo-santos-de-borba"},
+{"n":"Silvia Bueno dos Santos","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"silvia-bueno-dos-santos"},
+{"n":"Silvia Odete Medeiros Biasi","c":"Corregedora Adjunta da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"silvia-odete-medeiros-biasi"},
+{"n":"Silvio Corrêa da Silva","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"silvio-correa-da-silva"},
+{"n":"Simone dos Santos Nunes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"simone-dos-santos-nunes"},
+{"n":"Tania Regina Maciel Antunes","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"tania-regina-maciel-antunes"},
+{"n":"Tatiana Marinho Moro","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"tatiana-marinho-moro"},
+{"n":"Teresa Cristina Fernandes Moesch","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"teresa-cristina-fernandes-moesch"},
+{"n":"Tito Cláudio Moura Moreira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"tito-claudio-moura-moreira"},
+{"n":"Valdir Florisbal Jung","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"valdir-florisbal-jung"},
+{"n":"Vanessa Gonçalves Silveira","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"vanessa-goncalves-silveira"},
+{"n":"Vicente Touguinha Antonacci","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"vicente-touguinha-antonacci"},
+{"n":"Vilnei Pinheiro Sessim","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"vilnei-pinheiro-sessim"},
+{"n":"Guilherme Bock","c":"Presidente da Subseção de Agudo","cat":"pres","sub":"Agudo","id":"guilherme-bock"},
+{"n":"Marcio da Rosa Montes D'Oca","c":"Presidente da Subseção de Alegrete","cat":"pres","sub":"Alegrete","id":"marcio-da-rosa-montes-d-oca"},
+{"n":"Gilson D'Ávila Machado","c":"Presidente da Subseção de Alvorada","cat":"pres","sub":"Alvorada","id":"gilson-d-avila-machado"},
+{"n":"Luís Mariano Mazzini Niederauer","c":"Presidente da Subseção de Bagé","cat":"pres","sub":"Bagé","id":"luis-mariano-mazzini-niederauer"},
+{"n":"Juliano Almeida Grazziotin","c":"Presidente da Subseção de Bom Jesus","cat":"pres","sub":"Bom Jesus","id":"juliano-almeida-grazziotin"},
+{"n":"Antônio Carlos Pontes Borges","c":"Presidente da Subseção de Caçapava do Sul","cat":"pres","sub":"Caçapava do Sul","id":"antonio-carlos-pontes-borges"},
+{"n":"Claiton Maurício Schutz","c":"Presidente da Subseção de Cachoeira do Sul","cat":"pres","sub":"Cachoeira do Sul","id":"claiton-mauricio-schutz"},
+{"n":"Ivonei Santos Silveira","c":"Presidente da Subseção de Candelária","cat":"pres","sub":"Candelária","id":"ivonei-santos-silveira"},
+{"n":"Roberto Maldaner","c":"Presidente da Subseção de Canela/Gramado","cat":"pres","sub":"Canela/Gramado","id":"roberto-maldaner"},
+{"n":"Miguel Leal Lessa","c":"Presidente da Subseção de Canguçu","cat":"pres","sub":"Canguçu","id":"miguel-leal-lessa"},
+{"n":"Josias dos Santos","c":"Presidente da Subseção de Canoas","cat":"pres","sub":"Canoas","id":"josias-dos-santos"},
+{"n":"Tiago de Abreu Neuwald","c":"Presidente da Subseção de Carazinho","cat":"pres","sub":"Carazinho","id":"tiago-de-abreu-neuwald"},
+{"n":"Clark Tadeu Zordan","c":"Presidente da Subseção de Casca","cat":"pres","sub":"Casca","id":"clark-tadeu-zordan"},
+{"n":"Maurício Rugeri Grazziotin","c":"Presidente da Subseção de Caxias do Sul","cat":"pres","sub":"Caxias do Sul","id":"mauricio-rugeri-grazziotin"},
+{"n":"Jorge Calvi","c":"Presidente da Subseção de Encantado","cat":"pres","sub":"Encantado","id":"jorge-calvi"},
+{"n":"Edgar Figueiró Ecco","c":"Presidente da Subseção de Erechim","cat":"pres","sub":"Erechim","id":"edgar-figueiro-ecco"},
+{"n":"Rafael Godinho","c":"Presidente da Subseção de Estrela","cat":"pres","sub":"Estrela","id":"rafael-godinho"},
+{"n":"Rodrigo Zucchi","c":"Presidente da Subseção de Garibaldi/Carlos Barbosa","cat":"pres","sub":"Garibaldi/Carlos Barbosa","id":"rodrigo-zucchi"},
+{"n":"Jones Izolan Treter","c":"Presidente da Subseção de Giruá","cat":"pres","sub":"Giruá","id":"jones-izolan-treter"},
+{"n":"Luiz Fernando Rodrigues","c":"Presidente da Subseção de Gravataí","cat":"pres","sub":"Gravataí","id":"luiz-fernando-rodrigues"},
+{"n":"Gilvan Naibert e Silva","c":"Presidente da Subseção de Guaíba","cat":"pres","sub":"Guaíba","id":"gilvan-naibert-e-silva"},
+{"n":"Alessandro Luiz Dierings dos Santos","c":"Presidente da Subseção de Ibirubá","cat":"pres","sub":"Ibirubá","id":"alessandro-luiz-dierings-dos-santos"},
+{"n":"Aldemar Ottone Iglesias Braghirolli","c":"Presidente da Subseção de Lagoa Vermelha","cat":"pres","sub":"Lagoa Vermelha","id":"aldemar-ottone-iglesias-braghirolli"},
+{"n":"Ronaldo José Eckhardt","c":"Presidente da Subseção de Lajeado","cat":"pres","sub":"Lajeado","id":"ronaldo-jose-eckhardt"},
+{"n":"Rafael Francisco Pastre","c":"Presidente da Subseção de Marau","cat":"pres","sub":"Marau","id":"rafael-francisco-pastre"},
+{"n":"Vinícius Kirsten","c":"Presidente da Subseção de Montenegro","cat":"pres","sub":"Montenegro","id":"vinicius-kirsten"},
+{"n":"Jonas Daniel Ercego","c":"Presidente da Subseção de Não-Me-Toque","cat":"pres","sub":"Não-Me-Toque","id":"jonas-daniel-ercego"},
+{"n":"Odair Antônio Pereira","c":"Presidente da Subseção de Nonoai","cat":"pres","sub":"Nonoai","id":"odair-antonio-pereira"},
+{"n":"Claus Kny","c":"Presidente da Subseção de Nova Petrópolis","cat":"pres","sub":"Nova Petrópolis","id":"claus-kny"},
+{"n":"Rodolfo Augusto Schmit","c":"Presidente da Subseção de Nova Prata","cat":"pres","sub":"Nova Prata","id":"rodolfo-augusto-schmit"},
+{"n":"Roberto da Silva Escopelli","c":"Presidente da Subseção de Osório","cat":"pres","sub":"Osório","id":"roberto-da-silva-escopelli"},
+{"n":"Victor de Abreu Gastaud","c":"Presidente da Subseção de Pelotas","cat":"pres","sub":"Pelotas","id":"victor-de-abreu-gastaud"},
+{"n":"Fernando de Medeiros Dias","c":"Presidente da Subseção de Pinheiro Machado","cat":"pres","sub":"Pinheiro Machado","id":"fernando-de-medeiros-dias"},
+{"n":"Rodrigo Dummer de Oliveira","c":"Presidente da Subseção de Piratini","cat":"pres","sub":"Piratini","id":"rodrigo-dummer-de-oliveira"},
+{"n":"Elio Augusto Santos de Vargas","c":"Presidente da Subseção de Quaraí","cat":"pres","sub":"Quaraí","id":"elio-augusto-santos-de-vargas"},
+{"n":"Ary Silva Júnior","c":"Presidente da Subseção de Rio Grande","cat":"pres","sub":"Rio Grande","id":"ary-silva-junior"},
+{"n":"Renan Klein Soares","c":"Presidente da Subseção de Rio Pardo","cat":"pres","sub":"Rio Pardo","id":"renan-klein-soares"},
+{"n":"Cesar Augusto Prevedello","c":"Presidente da Subseção de Rosário do Sul","cat":"pres","sub":"Rosário do Sul","id":"cesar-augusto-prevedello"},
+{"n":"Carlos Roberto Ravanello","c":"Presidente da Subseção de Salto do Jacuí","cat":"pres","sub":"Salto do Jacuí","id":"carlos-roberto-ravanello"},
+{"n":"Renê Carlos Schubert Júnior","c":"Presidente da Subseção de Santa Rosa","cat":"pres","sub":"Santa Rosa","id":"rene-carlos-schubert-junior"},
+{"n":"Cláudio Gonçalves Munhoz","c":"Presidente da Subseção de Santana do Livramento","cat":"pres","sub":"Santana do Livramento","id":"claudio-goncalves-munhoz"},
+{"n":"Luiz Paulo Pereira Camargo","c":"Presidente da Subseção de Santiago","cat":"pres","sub":"Santiago","id":"luiz-paulo-pereira-camargo"},
+{"n":"Nairon Bastos Pereira","c":"Presidente da Subseção de São Borja","cat":"pres","sub":"São Borja","id":"nairon-bastos-pereira"},
+{"n":"Jari Antonio Guizolfi Espig","c":"Presidente da Subseção de São Francisco de Assis","cat":"pres","sub":"São Francisco de Assis","id":"jari-antonio-guizolfi-espig"},
+{"n":"Miguel Neme Kodayssi","c":"Presidente da Subseção de São Gabriel","cat":"pres","sub":"São Gabriel","id":"miguel-neme-kodayssi"},
+{"n":"Felipe da Silva Lima","c":"Presidente da Subseção de São Jerônimo","cat":"pres","sub":"São Jerônimo","id":"felipe-da-silva-lima"},
+{"n":"Rafael Silva","c":"Presidente da Subseção de São José do Norte","cat":"pres","sub":"São José do Norte","id":"rafael-silva"},
+{"n":"Orli Carlos da Costa","c":"Presidente da Subseção de São José do Ouro","cat":"pres","sub":"São José do Ouro","id":"orli-carlos-da-costa"},
+{"n":"Arthur Orlando Dias Filho","c":"Presidente da Subseção de São Leopoldo","cat":"pres","sub":"São Leopoldo","id":"arthur-orlando-dias-filho"},
+{"n":"Diones Rodrigo Fernandes Oliveira","c":"Presidente da Subseção de São Luiz Gonzaga","cat":"pres","sub":"São Luiz Gonzaga","id":"diones-rodrigo-fernandes-oliveira"},
+{"n":"Evaldo Kievel","c":"Presidente da Subseção de São Sebastião do Caí","cat":"pres","sub":"São Sebastião do Caí","id":"evaldo-kievel"},
+{"n":"Marcos Antônio Hauser","c":"Presidente da Subseção de Sapucaia do Sul","cat":"pres","sub":"Sapucaia do Sul","id":"marcos-antonio-hauser"},
+{"n":"Diego Corato","c":"Presidente da Subseção de Sarandi","cat":"pres","sub":"Sarandi","id":"diego-corato"},
+{"n":"Dalmir Rech","c":"Presidente da Subseção de Sobradinho","cat":"pres","sub":"Sobradinho","id":"dalmir-rech"},
+{"n":"Edilson Júnior dos Santos","c":"Presidente da Subseção de Soledade","cat":"pres","sub":"Soledade","id":"edilson-junior-dos-santos"},
+{"n":"Samuel Martins Pinto","c":"Presidente da Subseção de Tapera","cat":"pres","sub":"Tapera","id":"samuel-martins-pinto"},
+{"n":"Paulo Ricardo de Souza Duarte","c":"Presidente da Subseção de Tapes","cat":"pres","sub":"Tapes","id":"paulo-ricardo-de-souza-duarte"},
+{"n":"Jerônimo Thorstenberg dos Santos","c":"Presidente da Subseção de Tenente Portela","cat":"pres","sub":"Tenente Portela","id":"jeronimo-thorstenberg-dos-santos"},
+{"n":"Jonathan Aguiar de Carvalho","c":"Presidente da Subseção de Torres","cat":"pres","sub":"Torres","id":"jonathan-aguiar-de-carvalho"},
+{"n":"Tiago dos Reis Francisco","c":"Presidente da Subseção de Tramandaí","cat":"pres","sub":"Tramandaí","id":"tiago-dos-reis-francisco"},
+{"n":"Ricardo Luís Granich","c":"Presidente da Subseção de Três Passos","cat":"pres","sub":"Três Passos","id":"ricardo-luis-granich"},
+{"n":"Rhodi Leandro Costa","c":"Presidente da Subseção de Triunfo","cat":"pres","sub":"Triunfo","id":"rhodi-leandro-costa"},
+{"n":"Mario Cesar Portinho Vianna","c":"Presidente da Subseção de Tupanciretã","cat":"pres","sub":"Tupanciretã","id":"mario-cesar-portinho-vianna"},
+{"n":"Cássius Rotta Mendes","c":"Presidente da Subseção de Uruguaiana","cat":"pres","sub":"Uruguaiana","id":"cassius-rotta-mendes"},
+{"n":"Matheus Zingalli Cunha","c":"Presidente da Subseção de Vacaria","cat":"pres","sub":"Vacaria","id":"matheus-zingalli-cunha"},
+{"n":"Marcos Joaquim Thiel","c":"Presidente da Subseção de Venâncio Aires","cat":"pres","sub":"Venâncio Aires","id":"marcos-joaquim-thiel"},
+{"n":"Camile de Bacco Pasquali","c":"Presidente da Subseção de Bento Gonçalves","cat":"pres","sub":"Bento Gonçalves","id":"camile-de-bacco-pasquali"},
+{"n":"Renata Silveira Berrueta","c":"Presidente da Subseção de Cacequi","cat":"pres","sub":"Cacequi","id":"renata-silveira-berrueta"},
+{"n":"Flávia Maria Casotti","c":"Presidente da Subseção de Cachoeirinha","cat":"pres","sub":"Cachoeirinha","id":"flavia-maria-casotti"},
+{"n":"Roberta Inocente Magalhães","c":"Presidente da Subseção de Camaquã","cat":"pres","sub":"Camaquã","id":"roberta-inocente-magalhaes"},
+{"n":"Daniela da Rosa","c":"Presidente da Subseção de Capão da Canoa","cat":"pres","sub":"Capão da Canoa","id":"daniela-da-rosa"},
+{"n":"Merice Gerhardt","c":"Presidente da Subseção de Cerro Largo","cat":"pres","sub":"Cerro Largo","id":"merice-gerhardt"},
+{"n":"Sandra Marchionatti Terra","c":"Presidente da Subseção de Cruz Alta","cat":"pres","sub":"Cruz Alta","id":"sandra-marchionatti-terra"},
+{"n":"Carolina Carlos Dias da Fontoura","c":"Presidente da Subseção de Dom Pedrito","cat":"pres","sub":"Dom Pedrito","id":"carolina-carlos-dias-da-fontoura"},
+{"n":"Jani Damé Rodrigues","c":"Presidente da Subseção de Encruzilhada do Sul","cat":"pres","sub":"Encruzilhada do Sul","id":"jani-dame-rodrigues"},
+{"n":"Lizandréa Antonini Koenig","c":"Presidente da Subseção de Espumoso","cat":"pres","sub":"Espumoso","id":"lizandrea-antonini-koenig"},
+{"n":"Fernanda Reis da Silveira","c":"Presidente da Subseção de Esteio","cat":"pres","sub":"Esteio","id":"fernanda-reis-da-silveira"},
+{"n":"Roberta Bortolossi Maffei","c":"Presidente da Subseção de Farroupilha","cat":"pres","sub":"Farroupilha","id":"roberta-bortolossi-maffei"},
+{"n":"Bruna Girardi","c":"Presidente da Subseção de Frederico Westphalen","cat":"pres","sub":"Frederico Westphalen","id":"bruna-girardi"},
+{"n":"Mariana Gorosterrazu Martinelli","c":"Presidente da Subseção de Getúlio Vargas","cat":"pres","sub":"Getúlio Vargas","id":"mariana-gorosterrazu-martinelli"},
+{"n":"Gabriela Bortoloso","c":"Presidente da Subseção de Guaporé","cat":"pres","sub":"Guaporé","id":"gabriela-bortoloso"},
+{"n":"Sâmia Francine Muck","c":"Presidente da Subseção de Igrejinha","cat":"pres","sub":"Igrejinha","id":"samia-francine-muck"},
+{"n":"Maria Cristina Schneider Lucion","c":"Presidente da Subseção de Ijuí","cat":"pres","sub":"Ijuí","id":"maria-cristina-schneider-lucion"},
+{"n":"Mariane Cabral Contursi Piffero","c":"Presidente da Subseção de Itaqui","cat":"pres","sub":"Itaqui","id":"mariane-cabral-contursi-piffero"},
+{"n":"Karin Machado Garbelotto","c":"Presidente da Subseção de Jaguarão","cat":"pres","sub":"Jaguarão","id":"karin-machado-garbelotto"},
+{"n":"Maria de Fátima Ferreira","c":"Presidente da Subseção de Júlio de Castilhos","cat":"pres","sub":"Júlio de Castilhos","id":"maria-de-fatima-ferreira"},
+{"n":"Marília Visintainer Giordani Alves","c":"Presidente da Subseção de Lavras do Sul","cat":"pres","sub":"Lavras do Sul","id":"marilia-visintainer-giordani-alves"},
+{"n":"Juliana Cristina Martins da Silva","c":"Presidente da Subseção de Novo Hamburgo","cat":"pres","sub":"Novo Hamburgo","id":"juliana-cristina-martins-da-silva"},
+{"n":"Dioneia Cristina Caron","c":"Presidente da Subseção de Palmeira Das Missões","cat":"pres","sub":"Palmeira Das Missões","id":"dioneia-cristina-caron"},
+{"n":"Nicole Plegge Van Ass","c":"Presidente da Subseção de Panambi","cat":"pres","sub":"Panambi","id":"nicole-plegge-van-ass"},
+{"n":"Cibele Stefani Borghetti","c":"Presidente da Subseção de Passo Fundo","cat":"pres","sub":"Passo Fundo","id":"cibele-stefani-borghetti"},
+{"n":"Morgana Piovezan","c":"Presidente da Subseção de Sananduva","cat":"pres","sub":"Sananduva","id":"morgana-piovezan"},
+{"n":"Manuela Braga","c":"Presidente da Subseção de Santa Cruz do Sul","cat":"pres","sub":"Santa Cruz do Sul","id":"manuela-braga"},
+{"n":"Juliane Müller Korb","c":"Presidente da Subseção de Santa Maria","cat":"pres","sub":"Santa Maria","id":"juliane-muller-korb"},
+{"n":"Laura Schwab Touguinha","c":"Presidente da Subseção de Santa Vitória do Palmar","cat":"pres","sub":"Santa Vitória do Palmar","id":"laura-schwab-touguinha"},
+{"n":"Luciana Claudete Meirelles Corrêa","c":"Presidente da Subseção de Santo Ângelo","cat":"pres","sub":"Santo Ângelo","id":"luciana-claudete-meirelles-correa"},
+{"n":"Stênia Silva Souza","c":"Presidente da Subseção de Santo Antônio da Patrulha","cat":"pres","sub":"Santo Antônio da Patrulha","id":"stenia-silva-souza"},
+{"n":"Janassana Indiara Almeida de Oliveira","c":"Presidente da Subseção de Santo Augusto","cat":"pres","sub":"Santo Augusto","id":"janassana-indiara-almeida-de-oliveira"},
+{"n":"Maria Alice Seidel","c":"Presidente da CSI da OAB/RS","cat":"comis","sub":"","id":"maria-alice-seidel"},
+{"n":"Marcos Roberto de Lima Aguirre","c":"Presidente da CEEO da OAB/RS","cat":"comis","sub":"","id":"marcos-roberto-de-lima-aguirre"},
+{"n":"Rui Wilson da Cruz Bitencourte","c":"Presidente da CFEP da OAB/RS","cat":"comis","sub":"","id":"rui-wilson-da-cruz-bitencourte"},
+{"n":"Ana Costa","c":"Secretária Estadual da Mulher","cat":"aut","sub":"","id":"ana-costa"},
+{"n":"Mário Yukio Ikeda","c":"Secretário Estadual de Segurança Pública","cat":"aut","sub":"","id":"mario-yukio-ikeda"},
+{"n":"Valéria Leopoldino","c":"Primeira-Dama de Porto Alegre","cat":"aut","sub":"","id":"valeria-leopoldino"},
+{"n":"Alexandre Aragon","c":"Secretário Municipal de Segurança","cat":"aut","sub":"","id":"alexandre-aragon"},
+{"n":"Matheus Xavier","c":"Secretário Municipal de Assistência Social","cat":"aut","sub":"","id":"matheus-xavier"},
+{"n":"Juliano Passini","c":"Secretário Municipal de Inclusão e Desenvolvimento Humano","cat":"aut","sub":"","id":"juliano-passini"},
+{"n":"Luis Henrique Vedovato","c":"Presidente da FAMURS","cat":"famurs","sub":"","id":"luis-henrique-vedovato"}];
+
+/* ───────── ESTADO ───────── */
+var server = {c:{},x:{},e:{}};     // último estado vindo do banco
+var queue = [];                     // gravações ainda não confirmadas pelo servidor
+var ui = {tab:"op", q:"", st:"all", cat:"", cerCat:"", limit:120};
+var conn = {fb:false, connected:false, everConnected:false, lastAck:0, lastTest:0, testOk:null, err:"", loaded:false};
+var db=null, root=null;
+
+function lsGet(k,d){try{var v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function sanitizeKey(s){return String(s).replace(/[.#$\[\]\/]/g,"_");}
+var device = lsGet("device",null); if(!device){device="d"+uid();lsSet("device",device);}
+var settings = lsGet("settings",{op:"",url:""});
+server = lsGet("server",server);
+queue = lsGet("queue",[]);
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();}
+function hhmm(t){if(!t)return"";var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
+function now(){return Date.now()+(conn.offset||0);}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+
+/* estado efetivo = servidor + fila local pendente */
+function effective(){
+  var s={c:Object.assign({},server.c||{}),x:Object.assign({},server.x||{}),e:Object.assign({},server.e||{})};
+  queue.forEach(function(op){
+    var p=op.p.split("/"); if(p.length!==2||!s[p[0]])return;
+    if(op.v===null)delete s[p[0]][p[1]]; else s[p[0]][p[1]]=op.v;
+  });
+  return s;
+}
+function people(S){
+  var out=[];
+  BASE.forEach(function(b){out.push(b);});
+  Object.keys(S.x).forEach(function(id){var x=S.x[id];if(x)out.push({id:id,n:x.n,c:x.c,cat:x.cat,sub:x.sub||"",rep:x.rep||"",extra:true});});
+  return out.map(function(p){
+    var e=S.e[p.id]||{}; var ci=S.c[p.id]||null;
+    return {id:p.id,n:e.n||p.n,c:e.c!=null?e.c:p.c,cat:p.cat,sub:p.sub||"",also:p.also||[],rep:p.rep||"",extra:!!p.extra,ci:ci,edited:!!S.e[p.id]};
+  });
+}
+function isPending(path){return queue.some(function(o){return o.p===path;});}
+
+/* ───────── GRAVAÇÃO (item a item, com fila local) ───────── */
+function write(path,val,logA,logId){
+  var op={k:uid(),p:path,v:val};
+  queue.push(op);
+  if(logA){queue.push({k:uid(),p:"log/"+uid(),v:{a:logA,id:logId,op:settings.op||"",dev:device,t:now()},log:true});}
+  lsSet("queue",queue);
+  render(); updStatus();
+  sendAll();
+}
+function send(op){
+  if(!root||op.inflight)return;
+  op.inflight=true;
+  var p=op.p.split("/").map(sanitizeKey).join("/");
+  root.child(p).set(op.v).then(function(){
+    queue=queue.filter(function(o){return o.k!==op.k;});
+    lsSet("queue",queue.map(strip));
+    conn.lastAck=Date.now(); conn.err=""; updStatus(); render();
+  }).catch(function(err){
+    op.inflight=false; conn.err=String(err&&err.message||err); updStatus();
+  });
+}
+function strip(o){return {k:o.k,p:o.p,v:o.v,log:o.log};}
+function sendAll(){queue.forEach(send);}
+window.resendQueue=function(manual){queue.forEach(function(o){o.inflight=false;});sendAll();if(manual)toast(queue.length?"Reenviando "+queue.length+" pendente(s)…":"Nada pendente.");renderDiag();};
+
+/* ───────── FIREBASE ───────── */
+function initFirebase(){
+  if(typeof firebase==="undefined"){conn.err="Biblioteca do Firebase não carregou (sem internet?)";updStatus();return;}
+  try{
+    var cfg=Object.assign({},FB_CFG,{databaseURL:settings.url||DEFAULT_DB_URL});
+    firebase.initializeApp(cfg);
+    db=firebase.database();
+    root=db.ref(PATH);
+    conn.fb=true;
+    db.ref(".info/serverTimeOffset").on("value",function(s){conn.offset=s.val()||0;});
+    db.ref(".info/connected").on("value",function(s){
+      conn.connected=!!s.val();
+      if(conn.connected){conn.everConnected=true;resendQueue(false);testWrite(false);}
+      updStatus();
+    });
+    root.on("value",function(snap){
+      var d=snap.val()||{};
+      server={c:d.c||{},x:d.x||{},e:d.e||{}};
+      conn.loaded=true;
+      lsSet("server",server);
+      render(); updStatus();
+    },function(err){conn.err=String(err&&err.message||err);updStatus();});
+  }catch(e){conn.err=String(e.message||e);updStatus();}
+  setTimeout(function(){if(!conn.everConnected)updStatus(true);},9000);
+}
+window.testWrite=function(manual){
+  if(!root){if(manual)toast("Firebase não iniciado.");return;}
+  var t0=Date.now();
+  var done=false;
+  root.child("_health/"+device).set({t:firebase.database.ServerValue.TIMESTAMP,op:settings.op||"",ua:navigator.userAgent.slice(0,80)}).then(function(){
+    done=true;conn.testOk=true;conn.lastTest=Date.now();conn.err="";conn.lastAck=Date.now();
+    updStatus();renderDiag();if(manual)toast("Gravação confirmada pelo servidor ("+(Date.now()-t0)+" ms).");
+  }).catch(function(err){
+    done=true;conn.testOk=false;conn.lastTest=Date.now();conn.err=String(err&&err.message||err);updStatus();renderDiag();
+  });
+  setTimeout(function(){if(!done){conn.testOk=false;updStatus();renderDiag();if(manual)toast("O servidor não respondeu em 10 s.");}},10000);
+};
+
+/* ───────── STATUS ───────── */
+function updStatus(force){
+  var st=document.getElementById("st"),t=document.getElementById("st-t"),b=document.getElementById("banner");
+  var n=queue.filter(function(o){return!o.log;}).length, nAll=queue.length;
+  var perm=/permission/i.test(conn.err);
+  st.className="";
+  var banner="",bcls="";
+  if(perm){
+    st.className="er";t.textContent="NÃO está gravando";
+    bcls="er";banner="<b>O banco recusou a gravação (permissão negada).</b> As regras do Firebase provavelmente expiraram. Tudo o que for marcado fica guardado <b>neste aparelho</b> e sobe sozinho quando as regras forem liberadas. Para liberar: Firebase Console → Realtime Database → Regras, cole <code>{\"rules\":{\"credenciamento\":{\".read\":true,\".write\":true}}}</code> e publique.";
+  }else if(!conn.fb){
+    st.className="er";t.textContent="Sem banco";
+    bcls="er";banner="<b>O Firebase não carregou.</b> "+esc(conn.err)+". As marcações ficam guardadas neste aparelho e sobem quando a conexão voltar (recarregue a página).";
+  }else if(!conn.connected){
+    st.className="er";t.textContent=nAll?("Offline · "+n+" guardado(s) aqui"):"Offline";
+    if(!conn.everConnected&&(force||document.getElementById("banner").dataset.k==="noconn")){
+      bcls="er";banner="<b>Não consegui conectar ao banco.</b> Verifique a internet. Se a internet está ok, o endereço do banco pode estar errado: toque em ⚙ e confira com o que aparece no Firebase Console (Realtime Database). Enquanto isso, as marcações ficam guardadas neste aparelho.";
+      b.dataset.k="noconn";
+    }else if(conn.everConnected){
+      bcls="warn";banner="<b>Conexão caiu.</b> Continue credenciando normalmente: "+(n?n+" marcação(ões) guardada(s) neste aparelho, ":"")+"sobe sozinho quando voltar. Não feche esta aba enquanto houver pendentes.";
+    }
+  }else if(nAll){
+    st.className="sync";t.textContent="Gravando "+n+"…";
+  }else if(conn.testOk===false){
+    st.className="er";t.textContent="Teste falhou";
+  }else{
+    st.className="ok";t.textContent=conn.testOk?"Gravando ✓":"Conectado";
+    b.dataset.k="";
+  }
+  if(banner){b.className="show "+bcls;b.innerHTML=banner;}else{b.className="";b.innerHTML="";}
+  renderDiag();
+}
+function renderDiag(){
+  var d=document.getElementById("s-diag");if(!d)return;
+  var n=queue.filter(function(o){return!o.log;}).length;
+  var L=[];
+  L.push("Banco: <b>"+(conn.connected?"conectado":"desconectado")+"</b>");
+  L.push("Último teste de gravação: "+(conn.lastTest?(conn.testOk?"<b style='color:var(--ok)'>OK</b> às "+hhmm(conn.lastTest):"<b style='color:var(--err)'>falhou</b> às "+hhmm(conn.lastTest)):"ainda não"));
+  L.push("Última gravação confirmada: "+(conn.lastAck?hhmm(conn.lastAck):"—"));
+  L.push("Pendentes neste aparelho: <b>"+n+"</b>");
+  if(conn.err)L.push("<span style='color:var(--err)'>Erro: "+esc(conn.err)+"</span>");
+  d.innerHTML=L.join("<br>");
+}
+
+/* ───────── ORDENAÇÃO ───────── */
+function cargoRank(c){
+  c=norm(c);
+  if(/acompanhante/.test(c))return 11;
+  if(/representa|em exercicio/.test(c))return 1;
+  if(/vice/.test(c))return 2;
+  if(/secretari[oa]-?\s?geral adjunt/.test(c))return 4;
+  if(/secretari[oa]-?\s?geral/.test(c))return 3;
+  if(/tesoureir/.test(c))return 5;
+  if(/corregedor[a]?-?\s?geral/.test(c))return 6;
+  if(/corregedor/.test(c))return 7;
+  if(/ouvidor/.test(c))return 8;
+  if(/^presidente|^prefeit/.test(c))return 0;
+  return 10;
+}
+function cmpPrec(a,b){
+  var ca=(CAT[a.cat]||{i:99}).i, cb=(CAT[b.cat]||{i:99}).i;
+  if(ca!==cb)return ca-cb;
+  if(a.cat==="pres"){var s=norm(a.sub).localeCompare(norm(b.sub));if(s)return s;}
+  if(a.cat==="aut"){var ea=/estad/.test(norm(a.c))?0:1,eb=/estad/.test(norm(b.c))?0:1;if(ea!==eb)return ea-eb;}
+  var r=cargoRank(a.c)-cargoRank(b.c); if(r)return r;
+  return norm(a.n).localeCompare(norm(b.n));
+}
+function cmpList(a,b){
+  var ca=(CAT[a.cat]||{i:99}).i, cb=(CAT[b.cat]||{i:99}).i;
+  if(ca!==cb)return ca-cb;
+  if(a.cat==="pres"){var s=norm(a.sub).localeCompare(norm(b.sub));if(s)return s;}
+  if(a.cat==="dir"||a.cat==="caars"||a.cat==="esa"||a.cat==="correg"){var r=cargoRank(a.c)-cargoRank(b.c);if(r)return r;}
+  return norm(a.n).localeCompare(norm(b.n));
+}
+
+/* ───────── RENDER ───────── */
+var renderQueued=false;
+function render(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(function(){renderQueued=false;doRender();});}
+function doRender(){
+  var S=effective(), P=people(S);
+  var nin=P.filter(function(p){return p.ci;}).length;
+  document.getElementById("c-in").textContent=nin;
+  document.getElementById("c-tot").textContent=P.length;
+  if(ui.tab==="op")renderOp(P);else renderCer(P);
+}
+function renderOp(P){
+  var q=norm(ui.q).trim(), terms=q?q.split(/\s+/):[];
+  var counts={};P.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
+  var chips='<button type="button" class="chip'+(ui.cat?"":" on")+'" data-cat="">Todos<em>'+P.length+'</em></button>';
+  CATS.forEach(function(c){if(counts[c.id])chips+='<button type="button" class="chip'+(ui.cat===c.id?" on":"")+'" data-cat="'+c.id+'">'+esc(c.l)+'<em>'+counts[c.id]+'</em></button>';});
+  document.getElementById("f-cat").innerHTML=chips;
+
+  var L=P.filter(function(p){
+    if(ui.cat&&p.cat!==ui.cat)return false;
+    if(ui.st==="in"&&!p.ci)return false;
+    if(ui.st==="out"&&p.ci)return false;
+    if(terms.length){var h=norm([p.n,p.c,p.sub,p.rep,(p.also||[]).join(" "),(CAT[p.cat]||{}).l].join(" "));
+      for(var i=0;i<terms.length;i++)if(h.indexOf(terms[i])<0)return false;}
+    return true;
+  }).sort(cmpList);
+
+  var html="",last=null,shown=0;
+  for(var i=0;i<L.length&&shown<ui.limit;i++,shown++){
+    var p=L[i],c=CAT[p.cat]||{l:p.cat,c:"#888"};
+    if(p.cat!==last){html+='<div class="grp"><i style="background:'+c.c+'"></i>'+esc(c.l)+'</div>';last=p.cat;}
+    var pend=isPending("c/"+p.id);
+    html+='<div class="row'+(p.ci?" in":"")+'"><div class="who"><div class="nm">'+esc(p.n)+
+      (p.extra?'<span class="tag" style="background:#fff2d9;color:#9a5b00">não previsto</span>':"")+
+      (p.edited?'<span class="tag" style="background:#eef2ff;color:#3949ab">corrigido</span>':"")+'</div>'+
+      '<div class="cg">'+esc(p.c)+(p.rep?' · representando '+esc(p.rep):"")+'</div>'+
+      (p.also.length?'<div class="al">Também: '+esc(p.also.join("; "))+'</div>':"")+
+      '</div><div class="act">';
+    if(p.ci){
+      html+='<span class="done">✓ '+hhmm(p.ci.t)+(p.ci.op?' · '+esc(p.ci.op):"")+'</span>'+(pend?'<span class="pend">salvando…</span>':"")+
+        '<button type="button" class="ghost" data-a="edit" data-id="'+esc(p.id)+'">Corrigir</button>'+
+        '<button type="button" class="ghost" data-a="undo" data-id="'+esc(p.id)+'">Desfazer</button>';
+    }else{
+      html+='<button type="button" class="ghost" data-a="edit" data-id="'+esc(p.id)+'">Corrigir</button>'+
+        '<button type="button" class="go" data-a="in" data-id="'+esc(p.id)+'">Credenciar</button>';
+    }
+    html+='</div></div>';
+  }
+  if(!L.length)html='<div class="empty">Ninguém encontrado'+(ui.q?' para “'+esc(ui.q)+'”':"")+'.<br><br><button type="button" class="btn pri" onclick="openAdd()">+ Credenciar como não previsto</button></div>';
+  else if(L.length>shown)html+='<div class="more"><button type="button" class="btn" data-a="more">Mostrar mais ('+(L.length-shown)+' restantes)</button></div>';
+  document.getElementById("list-area").innerHTML=html;
+}
+function renderCer(P){
+  var IN=P.filter(function(p){return p.ci;}).sort(cmpPrec);
+  var counts={};IN.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
+  if(ui.cerCat&&!counts[ui.cerCat])ui.cerCat="";
+  var pills='<button type="button" class="chip'+(ui.cerCat?"":" on")+'" data-cc="">Todos<em>'+IN.length+'</em></button>';
+  CATS.forEach(function(c){if(counts[c.id])pills+='<button type="button" class="chip'+(ui.cerCat===c.id?" on":"")+'" data-cc="'+c.id+'"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+c.c+';margin-right:5px"></i>'+esc(c.l)+'<em>'+counts[c.id]+'</em></button>';});
+  document.getElementById("cer-pills").innerHTML=pills;
+  var html="",last=null;
+  IN.forEach(function(p,i){
+    if(ui.cerCat&&p.cat!==ui.cerCat)return;
+    var c=CAT[p.cat]||{l:p.cat,c:"#888"};
+    if(p.cat!==last){html+='<div class="grp"><i style="background:'+c.c+'"></i>'+esc(c.l)+'</div>';last=p.cat;}
+    html+='<div class="cer" style="border-left-color:'+c.c+'"><div class="num">'+(i+1)+'</div><div><div class="nm">'+esc(p.n)+'</div><div class="cg">'+esc(p.c)+(p.rep?' — representando '+esc(p.rep):"")+'</div></div><div class="hr">'+hhmm(p.ci.t)+'</div></div>';
+  });
+  if(!IN.length)html='<div class="empty">Ninguém credenciado ainda.</div>';
+  document.getElementById("cer-area").innerHTML=html;
+}
+
+/* ───────── AÇÕES ───────── */
+function findP(id){return people(effective()).filter(function(p){return p.id===id;})[0];}
+function checkIn(id){
+  var p=findP(id); if(!p||p.ci)return;
+  write("c/"+id,{t:now(),op:settings.op||"",dev:device},"in",id);
+  toast("✓ "+p.n+" credenciado(a)");
+}
+window.switchTab=function(t){
+  ui.tab=t;
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t);});
+  document.getElementById("tab-op").style.display=t==="op"?"":"none";
+  document.getElementById("tab-cer").style.display=t==="cer"?"":"none";
+  render();
+};
+window.closeM=function(id){document.getElementById(id).classList.remove("show");};
+function openM(id){document.getElementById(id).classList.add("show");}
+
+window.openAdd=function(){
+  var sel=document.getElementById("a-tipo");
+  sel.innerHTML=ADD_TYPES.map(function(t){return'<option value="'+t+'">'+esc(CAT[t].l)+'</option>';}).join("");
+  sel.value="pref";
+  document.getElementById("a-n").value=ui.q&&!/\d/.test(ui.q)?ui.q:"";
+  ["a-c","a-rep","a-sub"].forEach(function(i){document.getElementById(i).value="";});
+  tipoChange();openM("m-add");setTimeout(function(){document.getElementById("a-n").focus();},50);
+};
+function tipoChange(){
+  var t=document.getElementById("a-tipo").value;
+  document.getElementById("a-rep-box").style.display=(t==="rep"||t==="acomp")?"":"none";
+  document.querySelector('label[for="a-rep"]').textContent=t==="acomp"?"Acompanhando quem":"Representando";
+}
+window.confirmAdd=function(){
+  var t=document.getElementById("a-tipo").value,n=document.getElementById("a-n").value.trim(),c=document.getElementById("a-c").value.trim(),
+      rep=document.getElementById("a-rep").value.trim(),sub=document.getElementById("a-sub").value.trim();
+  if(!n&&!c){toast("Preencha pelo menos nome ou cargo.");return;}
+  if(t==="acomp"&&rep&&!c)c="Acompanhante de "+rep;
+  if(t==="rep"&&rep&&!/represent/i.test(c))c=(c?c+", ":"")+"representando "+rep;
+  var id="x-"+uid();
+  write("x/"+id,{n:n||"(sem nome)",c:c,cat:t,sub:sub,rep:t==="acomp"?rep:"",t:now(),op:settings.op||""},"add",id);
+  write("c/"+id,{t:now(),op:settings.op||"",dev:device},"in",id);
+  closeM("m-add");toast("✓ "+(n||c)+" adicionado(a) e credenciado(a)");
+};
+function openEdit(id){
+  var p=findP(id);if(!p)return;
+  document.getElementById("e-id").value=id;document.getElementById("e-n").value=p.n;document.getElementById("e-c").value=p.c;
+  openM("m-edit");
+}
+window.confirmEdit=function(){
+  var id=document.getElementById("e-id").value,n=document.getElementById("e-n").value.trim(),c=document.getElementById("e-c").value.trim();
+  if(!n){toast("O nome não pode ficar vazio.");return;}
+  write("e/"+id,{n:n,c:c,t:now(),op:settings.op||""},"edit",id);
+  closeM("m-edit");toast("Dados corrigidos.");
+};
+function openUndo(id){
+  var p=findP(id);if(!p)return;
+  document.getElementById("u-id").value=id;
+  document.getElementById("u-txt").innerHTML="<b>"+esc(p.n)+"</b> deixa de constar como presente (chegada registrada às "+hhmm(p.ci&&p.ci.t)+"). Fica registrado no histórico.";
+  openM("m-undo");
+}
+window.confirmUndo=function(){var id=document.getElementById("u-id").value;write("c/"+id,null,"out",id);closeM("m-undo");toast("Credenciamento desfeito.");};
+
+/* ───────── CONFIGURAÇÕES ───────── */
+window.openSettings=function(){
+  document.getElementById("s-op").value=settings.op||"";
+  document.getElementById("s-url").value=settings.url||DEFAULT_DB_URL;
+  document.getElementById("s-path").textContent=PATH;
+  renderDiag();openM("m-set");
+};
+window.saveSettings=function(){
+  var url=document.getElementById("s-url").value.trim().replace(/\/+$/,"");
+  var oldUrl=settings.url||DEFAULT_DB_URL;
+  settings.op=document.getElementById("s-op").value.trim();
+  settings.url=(url&&url!==DEFAULT_DB_URL)?url:"";
+  lsSet("settings",settings);closeM("m-set");
+  if((settings.url||DEFAULT_DB_URL)!==oldUrl){toast("Endereço alterado — recarregando…");setTimeout(function(){location.reload();},700);}
+  else toast("Configurações salvas.");
+};
+
+/* ───────── EXPORTAÇÃO ───────── */
+function dl(name,text,type){
+  var blob=new Blob([text],{type:type});var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function stamp(){var d=new Date();return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"_"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2);}
+window.exportCSV=function(onlyIn){
+  var P=people(effective()).sort(onlyIn?cmpPrec:cmpList);
+  if(onlyIn)P=P.filter(function(p){return p.ci;});
+  var q=function(s){s=String(s==null?"":s);return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  var rows=[["Ordem","Nome","Cargo","Grupo","Subseção/Município","Representando/Acompanhando","Situação","Chegada","Operador","Não previsto"]];
+  P.forEach(function(p,i){rows.push([i+1,p.n,p.c,(CAT[p.cat]||{}).l||p.cat,p.sub,p.rep,p.ci?"Presente":"Ausente",p.ci?hhmm(p.ci.t):"",p.ci?p.ci.op||"":"",p.extra?"sim":""]);});
+  dl("credenciamento_famurs_"+(onlyIn?"presentes":"lista")+"_"+stamp()+".csv","﻿"+rows.map(function(r){return r.map(q).join(";");}).join("\r\n"),"text/csv;charset=utf-8");
+};
+window.exportJSON=function(){
+  dl("backup_credenciamento_famurs_"+stamp()+".json",JSON.stringify({path:PATH,exported:new Date().toISOString(),device:device,server:server,pending:queue.map(strip)},null,1),"application/json");
+};
+
+/* ───────── EVENTOS ───────── */
+document.getElementById("list-area").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,id=b.dataset.id;
+  if(a==="in")checkIn(id);else if(a==="undo")openUndo(id);else if(a==="edit")openEdit(id);
+  else if(a==="more"){ui.limit+=200;render();}
+});
+document.getElementById("f-cat").addEventListener("click",function(ev){var b=ev.target.closest("[data-cat]");if(!b)return;ui.cat=b.dataset.cat;ui.limit=120;render();});
+document.getElementById("cer-pills").addEventListener("click",function(ev){var b=ev.target.closest("[data-cc]");if(!b)return;ui.cerCat=ui.cerCat===b.dataset.cc?"":b.dataset.cc;render();});
+document.getElementById("f-st").addEventListener("click",function(ev){var b=ev.target.closest("[data-v]");if(!b)return;ui.st=b.dataset.v;ui.limit=120;
+  this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});render();});
+var qt;document.getElementById("q").addEventListener("input",function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){ui.q=v;ui.limit=120;render();},90);});
+document.getElementById("a-tipo").addEventListener("change",tipoChange);
+document.querySelectorAll(".mb").forEach(function(m){m.addEventListener("click",function(ev){if(ev.target===m)m.classList.remove("show");});});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")document.querySelectorAll(".mb.show").forEach(function(m){m.classList.remove("show");});});
+window.addEventListener("beforeunload",function(ev){if(queue.some(function(o){return!o.log;})){ev.preventDefault();ev.returnValue="Há credenciamentos ainda não enviados ao banco.";return ev.returnValue;}});
+window.addEventListener("online",function(){resendQueue(false);});
+
+/* ───────── INÍCIO ───────── */
+queue.forEach(function(o){o.inflight=false;});
+if(!settings.op){setTimeout(function(){openSettings();setTimeout(function(){document.getElementById("s-op").focus();},60);},400);}
+render();updStatus();
+initFirebase();
+})();
+</script>
+</body>
+</html>
