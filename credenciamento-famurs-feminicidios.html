@@ -239,6 +239,7 @@ var CATS = [
   {id:"imprensa", l:"Imprensa",                      c:"#475569"},
   {id:"acomp",    l:"Acompanhantes",                 c:"#94a3b8"}
 ];
+var NO_CER = {comis:1,cest:1,pres:1,insc:1};  // grupos que não vão para o cerimonial
 var CAT = {}; CATS.forEach(function(c,i){c.i=i;CAT[c.id]=c;});
 var ADD_TYPES = ["part","pref","rep","aut","famurs","insc","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
 
@@ -794,7 +795,7 @@ function renderOp(P){
   document.getElementById("list-area").innerHTML=html;
 }
 function renderCer(P){
-  var IN=P.filter(function(p){return p.ci;}).sort(cmpPrec);
+  var IN=P.filter(function(p){return p.ci&&!NO_CER[p.cat];}).sort(cmpPrec);
   var counts={};IN.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
   if(ui.cerCat&&!counts[ui.cerCat])ui.cerCat="";
   var pills='<button type="button" class="chip'+(ui.cerCat?"":" on")+'" data-cc="">Todos<em>'+IN.length+'</em></button>';
