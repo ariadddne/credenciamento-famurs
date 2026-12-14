@@ -90,7 +90,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
 <body>
 <header>
   <div class="hrow">
-    <div class="htitle"><b>Da Mobilização à Ação: Basta de Feminicídios no RS</b><span>OAB/RS · FAMURS — Credenciamento</span></div>
+    <div class="htitle"><b>Da Mobilização à Ação: Basta de Feminicídios no RS</b><span>OAB/RS · FAMURS — 15/12/2026, 14h — Credenciamento</span></div>
     <div class="count"><b id="c-in">0</b><span>presentes</span></div>
     <div class="count"><b id="c-tot">0</b><span>na lista</span></div>
     <button id="st" type="button" onclick="openSettings()" title="Situação da gravação"><i></i><span id="st-t">Conectando…</span></button>
@@ -112,7 +112,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
         <button type="button" data-v="out">Ausentes</button>
         <button type="button" data-v="in">Presentes</button>
       </div>
-      <button class="btn pri" type="button" onclick="openAdd()">+ Não previsto</button>
+      <button class="btn pri" type="button" onclick="openAdd()">+ Adicionar pessoa</button>
     </div>
     <div class="chips" id="f-cat"></div>
     <div id="list-area"></div>
@@ -128,9 +128,9 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
   </section>
 </main>
 
-<!-- Modal: não previsto -->
+<!-- Modal: adicionar pessoa -->
 <div class="mb" id="m-add"><div class="md">
-  <h3>Credenciar pessoa não prevista</h3>
+  <h3>Adicionar pessoa que chegou</h3>
   <label for="a-tipo">Tipo</label>
   <select id="a-tipo"></select>
   <label for="a-n">Nome</label>
@@ -232,12 +232,13 @@ var CATS = [
   {id:"cest",     l:"Conselheiros(as) Seccionais",   c:"#2f6f6f"},
   {id:"pres",     l:"Presidentes de Subseção",       c:"#b5651d"},
   {id:"rep",      l:"Representantes",                c:"#64748b"},
+  {id:"insc",     l:"Inscritos(as)",                 c:"#7c5c99"},
   {id:"conv",     l:"Convidados(as)",                c:"#0f766e"},
   {id:"imprensa", l:"Imprensa",                      c:"#475569"},
   {id:"acomp",    l:"Acompanhantes",                 c:"#94a3b8"}
 ];
 var CAT = {}; CATS.forEach(function(c,i){c.i=i;CAT[c.id]=c;});
-var ADD_TYPES = ["pref","rep","aut","famurs","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
+var ADD_TYPES = ["pref","rep","aut","famurs","insc","conv","acomp","imprensa","dir","caars","esa","cfed","cest","pres","comis"];
 
 /* ───────── LISTA BASE (planilha MAILING OAB/RS e FAMURS) ───────── */
 var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub":"","id":"leonardo-lamachia"},
@@ -270,12 +271,10 @@ var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub
 {"n":"Alessandra Glufke","c":"Secretária-Geral da CAARS","cat":"caars","sub":"","id":"alessandra-glufke"},
 {"n":"Juliano Sampaio Gonçalves","c":"Secretário-Geral Adjunto da CAARS","cat":"caars","sub":"","id":"juliano-sampaio-goncalves"},
 {"n":"Matheus Portella Ayres Torres","c":"Tesoureiro da CAARS","cat":"caars","sub":"","id":"matheus-portella-ayres-torres"},
-{"n":"Jorge Maciel","c":"Presidente da Cooperativa de Crédito da Advocacia do RS","cat":"entidades","sub":"","id":"jorge-maciel"},
 {"n":"Sulamita Santos Cabral","c":"Presidente do Instituto dos Advogados do RS - IARGS","cat":"entidades","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"sulamita-santos-cabral"},
 {"n":"Greice Fonseca Stocker","c":"Conselheira Federal","cat":"cfed","sub":"","id":"greice-fonseca-stocker"},
 {"n":"Mariana Melara Reis","c":"Conselheira Federal","cat":"cfed","sub":"","id":"mariana-melara-reis"},
 {"n":"Pedro Zanette Alfonsin","c":"Conselheiro Federal","cat":"cfed","sub":"","id":"pedro-zanette-alfonsin"},
-{"n":"Rafael Braude Canterji","c":"Conselheiro Federal","cat":"cfed","sub":"","id":"rafael-braude-canterji"},
 {"n":"Rosângela Maria Herzer dos Santos","c":"Conselheira Federal","cat":"cfed","sub":"","id":"rosangela-maria-herzer-dos-santos"},
 {"n":"Adaltro Cezar Santos de Lima","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"adaltro-cezar-santos-de-lima"},
 {"n":"Airton Ruschel","c":"Presidente do TED da OAB/RS","cat":"correg","sub":"","also":["Conselheiro(a) Seccional da OAB/RS"],"id":"airton-ruschel"},
@@ -318,7 +317,7 @@ var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub
 {"n":"Eduardo Kucker Zaffari","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eduardo-kucker-zaffari"},
 {"n":"Eduardo Lemos Barbosa","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eduardo-lemos-barbosa"},
 {"n":"Elenice Girondi Koff","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"elenice-girondi-koff"},
-{"n":"Eliane Chalmes Magalhães","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eliane-chalmes-magalhaes"},
+{"n":"Eliane Chalmes Magalhães","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"eliane-chalmes-magalhaes","also":["Inscrito(a) no evento"]},
 {"n":"Elizara Nunes Grzesczak","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"elizara-nunes-grzesczak"},
 {"n":"Enri Endress Martins","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"enri-endress-martins"},
 {"n":"Fabiana Bica Machado","c":"Conselheiro(a) Seccional da OAB/RS","cat":"cest","sub":"","id":"fabiana-bica-machado"},
@@ -466,7 +465,6 @@ var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub
 {"n":"Fernando de Medeiros Dias","c":"Presidente da Subseção de Pinheiro Machado","cat":"pres","sub":"Pinheiro Machado","id":"fernando-de-medeiros-dias"},
 {"n":"Rodrigo Dummer de Oliveira","c":"Presidente da Subseção de Piratini","cat":"pres","sub":"Piratini","id":"rodrigo-dummer-de-oliveira"},
 {"n":"Elio Augusto Santos de Vargas","c":"Presidente da Subseção de Quaraí","cat":"pres","sub":"Quaraí","id":"elio-augusto-santos-de-vargas"},
-{"n":"Ary Silva Júnior","c":"Presidente da Subseção de Rio Grande","cat":"pres","sub":"Rio Grande","id":"ary-silva-junior"},
 {"n":"Renan Klein Soares","c":"Presidente da Subseção de Rio Pardo","cat":"pres","sub":"Rio Pardo","id":"renan-klein-soares"},
 {"n":"Cesar Augusto Prevedello","c":"Presidente da Subseção de Rosário do Sul","cat":"pres","sub":"Rosário do Sul","id":"cesar-augusto-prevedello"},
 {"n":"Carlos Roberto Ravanello","c":"Presidente da Subseção de Salto do Jacuí","cat":"pres","sub":"Salto do Jacuí","id":"carlos-roberto-ravanello"},
@@ -529,16 +527,38 @@ var BASE = [{"n":"Leonardo Lamachia","c":"Presidente da OAB/RS","cat":"dir","sub
 {"n":"Luciana Claudete Meirelles Corrêa","c":"Presidente da Subseção de Santo Ângelo","cat":"pres","sub":"Santo Ângelo","id":"luciana-claudete-meirelles-correa"},
 {"n":"Stênia Silva Souza","c":"Presidente da Subseção de Santo Antônio da Patrulha","cat":"pres","sub":"Santo Antônio da Patrulha","id":"stenia-silva-souza"},
 {"n":"Janassana Indiara Almeida de Oliveira","c":"Presidente da Subseção de Santo Augusto","cat":"pres","sub":"Santo Augusto","id":"janassana-indiara-almeida-de-oliveira"},
-{"n":"Maria Alice Seidel","c":"Presidente da CSI da OAB/RS","cat":"comis","sub":"","id":"maria-alice-seidel"},
 {"n":"Marcos Roberto de Lima Aguirre","c":"Presidente da CEEO da OAB/RS","cat":"comis","sub":"","id":"marcos-roberto-de-lima-aguirre"},
 {"n":"Rui Wilson da Cruz Bitencourte","c":"Presidente da CFEP da OAB/RS","cat":"comis","sub":"","id":"rui-wilson-da-cruz-bitencourte"},
 {"n":"Ana Costa","c":"Secretária Estadual da Mulher","cat":"aut","sub":"","id":"ana-costa"},
-{"n":"Mário Yukio Ikeda","c":"Secretário Estadual de Segurança Pública","cat":"aut","sub":"","id":"mario-yukio-ikeda"},
 {"n":"Valéria Leopoldino","c":"Primeira-Dama de Porto Alegre","cat":"aut","sub":"","id":"valeria-leopoldino"},
 {"n":"Alexandre Aragon","c":"Secretário Municipal de Segurança","cat":"aut","sub":"","id":"alexandre-aragon"},
-{"n":"Matheus Xavier","c":"Secretário Municipal de Assistência Social","cat":"aut","sub":"","id":"matheus-xavier"},
 {"n":"Juliano Passini","c":"Secretário Municipal de Inclusão e Desenvolvimento Humano","cat":"aut","sub":"","id":"juliano-passini"},
-{"n":"Luis Henrique Vedovato","c":"Presidente da FAMURS","cat":"famurs","sub":"","id":"luis-henrique-vedovato"}];
+{"n":"Marcia Isabel Heinen","c":"Vice-Presidente da COOAB CRED, representando o Presidente Jorge Maciel","cat":"entidades","sub":"","id":"marcia-isabel-heinen","also":["Representa: Jorge Maciel — Presidente da Cooperativa de Crédito da Advocacia do RS"]},
+{"n":"Bruna Pires da Rosa Neves","c":"Representando o Conselheiro Federal Rafael Braude Canterji","cat":"cfed","sub":"","id":"bruna-pires-da-rosa-neves","also":["Representa: Rafael Braude Canterji — Conselheiro Federal"]},
+{"n":"Mirian Lizete Martins Coutinho","c":"Advogada, representando a Subseção de Rio Grande","cat":"pres","sub":"Rio Grande","id":"mirian-lizete-martins-coutinho","also":["Representa: Ary Silva Júnior — Presidente da Subseção de Rio Grande"]},
+{"n":"Joanna Rosa Conzatti de Souza","c":"Secretária-Geral da CSI, representando a Presidente Maria Alice Seidel","cat":"comis","sub":"","id":"joanna-rosa-conzatti-de-souza","also":["Representa: Maria Alice Seidel — Presidente da CSI da OAB/RS"]},
+{"n":"Adriana Regina da Costa","c":"Delegada, Secretária-Adjunta de Segurança Pública do Estado, representando o Secretário Mário Yukio Ikeda","cat":"aut","sub":"","id":"adriana-regina-da-costa","also":["Representa: Mário Yukio Ikeda — Secretário Estadual de Segurança Pública"]},
+{"n":"Juliana Santiago","c":"Secretária Municipal de Assistência Social em exercício","cat":"aut","sub":"","id":"juliana-santiago","also":["Representa: Matheus Xavier — Secretário Municipal de Assistência Social"]},
+{"n":"Felipe Damian","c":"Presidente da CJA da OAB/RS","cat":"comis","sub":"","id":"felipe-damian"},
+{"n":"Iradir Pietroski","c":"Presidente do Tribunal de Contas do Estado","cat":"aut","sub":"","id":"iradir-pietroski"},
+{"n":"Luis Henrique Vedovato","c":"Presidente da FAMURS","cat":"famurs","sub":"","id":"luis-henrique-vedovato"},
+{"n":"Marcio Correa Nery","c":"Inscrito(a)","cat":"insc","sub":"","id":"marcio-correa-nery"},
+{"n":"André Luiz Novaes Souza Junior","c":"Inscrito(a)","cat":"insc","sub":"","id":"andre-luiz-novaes-souza-junior"},
+{"n":"Andrea Marta Vasconcellos Ritter","c":"Inscrito(a)","cat":"insc","sub":"","id":"andrea-marta-vasconcellos-ritter"},
+{"n":"Nelnie Viale Lorenzoni","c":"Inscrito(a)","cat":"insc","sub":"","id":"nelnie-viale-lorenzoni"},
+{"n":"Rosiane Silveira Pontes","c":"Inscrito(a)","cat":"insc","sub":"","id":"rosiane-silveira-pontes"},
+{"n":"Ciane Hauschild","c":"Inscrito(a)","cat":"insc","sub":"","id":"ciane-hauschild"},
+{"n":"Patrícia Busnello Viana de Oliveira","c":"Inscrito(a)","cat":"insc","sub":"","id":"patricia-busnello-viana-de-oliveira"},
+{"n":"Josi Paz","c":"Inscrito(a)","cat":"insc","sub":"","id":"josi-paz"},
+{"n":"Iara Beschorner","c":"Inscrito(a)","cat":"insc","sub":"","id":"iara-beschorner"},
+{"n":"Denice Fátima Nunes Leal","c":"Inscrito(a)","cat":"insc","sub":"","id":"denice-fatima-nunes-leal"},
+{"n":"Isadora Filter Russin","c":"Inscrito(a)","cat":"insc","sub":"","id":"isadora-filter-russin"},
+{"n":"Marla Presser","c":"Inscrito(a)","cat":"insc","sub":"","id":"marla-presser"},
+{"n":"Thaís Lisboa Teixeira","c":"Inscrito(a)","cat":"insc","sub":"","id":"thais-lisboa-teixeira"},
+{"n":"Ingrid Martins dos Santos","c":"Inscrito(a)","cat":"insc","sub":"","id":"ingrid-martins-dos-santos"},
+{"n":"Cláudia Benato","c":"Inscrito(a)","cat":"insc","sub":"","id":"claudia-benato"},
+{"n":"Luciana de Mello","c":"Inscrito(a)","cat":"insc","sub":"","id":"luciana-de-mello"},
+{"n":"Silvia Helena Virtuoso","c":"Inscrito(a)","cat":"insc","sub":"","id":"silvia-helena-virtuoso"}];
 
 /* ───────── ESTADO ───────── */
 var server = {c:{},x:{},e:{}};     // último estado vindo do banco
@@ -752,7 +772,7 @@ function renderOp(P){
     if(p.cat!==last){html+='<div class="grp"><i style="background:'+c.c+'"></i>'+esc(c.l)+'</div>';last=p.cat;}
     var pend=isPending("c/"+p.id);
     html+='<div class="row'+(p.ci?" in":"")+'"><div class="who"><div class="nm">'+esc(p.n)+
-      (p.extra?'<span class="tag" style="background:#fff2d9;color:#9a5b00">não previsto</span>':"")+
+      (p.extra?'<span class="tag" style="background:#fff2d9;color:#9a5b00">incluído(a) na hora</span>':"")+
       (p.edited?'<span class="tag" style="background:#eef2ff;color:#3949ab">corrigido</span>':"")+'</div>'+
       '<div class="cg">'+esc(p.c)+(p.rep?' · representando '+esc(p.rep):"")+'</div>'+
       (p.also.length?'<div class="al">Também: '+esc(p.also.join("; "))+'</div>':"")+
@@ -767,7 +787,7 @@ function renderOp(P){
     }
     html+='</div></div>';
   }
-  if(!L.length)html='<div class="empty">Ninguém encontrado'+(ui.q?' para “'+esc(ui.q)+'”':"")+'.<br><br><button type="button" class="btn pri" onclick="openAdd()">+ Credenciar como não previsto</button></div>';
+  if(!L.length)html='<div class="empty">Ninguém encontrado'+(ui.q?' para “'+esc(ui.q)+'”':"")+'.<br><br><button type="button" class="btn pri" onclick="openAdd()">+ Adicionar pessoa</button></div>';
   else if(L.length>shown)html+='<div class="more"><button type="button" class="btn" data-a="more">Mostrar mais ('+(L.length-shown)+' restantes)</button></div>';
   document.getElementById("list-area").innerHTML=html;
 }
@@ -877,7 +897,7 @@ window.exportCSV=function(onlyIn){
   var P=people(effective()).sort(onlyIn?cmpPrec:cmpList);
   if(onlyIn)P=P.filter(function(p){return p.ci;});
   var q=function(s){s=String(s==null?"":s);return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-  var rows=[["Ordem","Nome","Cargo","Grupo","Subseção/Município","Representando/Acompanhando","Situação","Chegada","Operador","Não previsto"]];
+  var rows=[["Ordem","Nome","Cargo","Grupo","Subseção/Município","Representando/Acompanhando","Situação","Chegada","Operador","Incluído(a) na hora"]];
   P.forEach(function(p,i){rows.push([i+1,p.n,p.c,(CAT[p.cat]||{}).l||p.cat,p.sub,p.rep,p.ci?"Presente":"Ausente",p.ci?hhmm(p.ci.t):"",p.ci?p.ci.op||"":"",p.extra?"sim":""]);});
   dl("credenciamento_famurs_"+(onlyIn?"presentes":"lista")+"_"+stamp()+".csv","﻿"+rows.map(function(r){return r.map(q).join(";");}).join("\r\n"),"text/csv;charset=utf-8");
 };
@@ -905,7 +925,6 @@ window.addEventListener("online",function(){resendQueue(false);});
 
 /* ───────── INÍCIO ───────── */
 queue.forEach(function(o){o.inflight=false;});
-if(!settings.op){setTimeout(function(){openSettings();setTimeout(function(){document.getElementById("s-op").focus();},60);},400);}
 render();updStatus();
 initFirebase();
 })();
